@@ -1,378 +1,279 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <title>Ladan Abdi | Mechanical Engineering Intern Portfolio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>document.documentElement.classList.add("js");</script>
   <style>
     :root {
-      --bg: #020617;
-      --bg-alt: #050816;
-      --card: #020617;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.15);
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --border: #1f2937;
-      --radius-lg: 16px;
+      --bg: #06100c;
+      --green: #4ade80;
+      --green-soft: #86efac;
+      --purple: #c4b5fd;
+      --pink: #f9a8d4;
+      --text: #ecf5ef;
+      --muted: #9db3a6;
+      --border: rgba(196, 181, 253, 0.18);
       --radius-xl: 22px;
-      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.9);
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.55);
+      --grad: linear-gradient(100deg, #4ade80, #c4b5fd 55%, #f9a8d4);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-        "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #020617 0, #000 70%);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    a { color: inherit; text-decoration: none; }
+
+    /* ---------- BACKGROUND AURORA ---------- */
+    .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.35; animation: float 22s ease-in-out infinite; }
+    .blob.b1 { width: 480px; height: 480px; background: #22c55e; top: -120px; left: -100px; }
+    .blob.b2 { width: 420px; height: 420px; background: #a78bfa; top: 30%; right: -140px; animation-delay: -7s; }
+    .blob.b3 { width: 380px; height: 380px; background: #f472b6; bottom: -120px; left: 25%; animation-delay: -13s; opacity: 0.28; }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(60px, 40px) scale(1.1); }
+      66% { transform: translate(-40px, 70px) scale(0.95); }
     }
 
-    .page {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 24px 20px 64px;
-      min-height: 100vh;
-    }
+    /* ---------- SCROLL PROGRESS ---------- */
+    .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--grad); z-index: 200; }
 
+    .page { max-width: 1000px; margin: 0 auto; padding: 24px 20px 64px; min-height: 100vh; }
+
+    /* ---------- NAV ---------- */
     header.nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      margin-bottom: 32px;
-      padding: 12px 20px;
+      position: sticky; top: 12px; z-index: 100;
+      margin-bottom: 32px; padding: 12px 20px;
       border-radius: 999px;
-      background: linear-gradient(
-          120deg,
-          rgba(15, 23, 42, 0.96),
-          rgba(15, 23, 42, 0.94)
-        ),
-        radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent);
-      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(10, 22, 16, 0.7);
+      border: 1px solid var(--border);
       backdrop-filter: blur(18px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
       box-shadow: var(--shadow-soft);
     }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .nav-left { display: flex; align-items: center; gap: 12px; }
     .nav-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--accent);
-      background: radial-gradient(circle at top, #1f2937, #020617);
+      width: 36px; height: 36px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800; color: #06100c;
+      background: var(--grad);
     }
-
-    .nav-title {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
+    .nav-title { display: flex; flex-direction: column; line-height: 1.2; }
+    .nav-title span:first-child { font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .nav-title span:last-child { font-size: 12px; color: var(--muted); }
+    .nav-link {
+      font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px;
+      border: 1px solid rgba(74, 222, 128, 0.4); color: var(--green-soft);
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
     }
+    .nav-link:hover { background: var(--green); color: #06100c; transform: translateY(-1px); }
 
-    .nav-title span:first-child {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .nav-title span:last-child {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
+    /* ---------- HERO ---------- */
     .hero {
-      margin-top: 40px;
-      margin-bottom: 48px;
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      gap: 32px;
-      align-items: center;
+      margin-top: 40px; margin-bottom: 56px;
+      display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 32px; align-items: center;
     }
+    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; } }
 
-    @media (max-width: 800px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .hero-text {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .hero-text { display: flex; flex-direction: column; gap: 16px; }
 
     .hero-tag {
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid rgba(148, 163, 184, 0.45);
-      width: fit-content;
+      font-size: 13px; display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(249, 168, 212, 0.08);
+      border: 1px solid rgba(249, 168, 212, 0.35);
+      width: fit-content; color: var(--pink);
     }
-
     .hero-tag-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #4ade80;
-      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.15);
+      width: 8px; height: 8px; border-radius: 999px; background: var(--green);
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.2);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25); }
+      50% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
     }
 
-    .hero-title {
-      font-size: clamp(32px, 5vw, 44px);
-      line-height: 1.1;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
+    .hero-title { font-size: clamp(32px, 5vw, 46px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
     .hero-title span {
-      color: var(--accent);
-      background: linear-gradient(to right, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      background: var(--grad); background-size: 200% auto;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+      animation: shimmer 6s linear infinite;
     }
+    @keyframes shimmer { to { background-position: 200% center; } }
 
-    .hero-subtitle {
-      font-size: 16px;
-      color: var(--muted);
-      max-width: 520px;
-    }
+    .hero-subtitle { font-size: 16px; color: var(--muted); max-width: 520px; }
 
     .hero-card {
-      border-radius: 20px;
-      background: radial-gradient(circle at top, #020617, #000 70%);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      padding: 20px;
-      font-size: 14px;
+      border-radius: 20px; padding: 20px; font-size: 14px;
+      background: rgba(12, 26, 19, 0.7);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
       box-shadow: var(--shadow-soft);
     }
-
-    .hero-card ul {
-      margin-left: 20px;
-      margin-top: 10px;
-      color: var(--muted);
+    .hero-card strong { color: var(--purple); letter-spacing: 0.04em; }
+    .hero-card ul { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .hero-card li a {
+      display: block; padding: 8px 12px; border-radius: 12px; color: var(--muted);
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+    .hero-card li a:hover {
+      color: var(--text); transform: translateX(6px);
+      background: rgba(196, 181, 253, 0.08);
+      border-color: rgba(196, 181, 253, 0.35);
     }
 
-    .section {
-      margin-bottom: 48px;
-    }
+    /* ---------- SECTIONS & CARDS ---------- */
+    .section { margin-bottom: 24px; }
 
     .section-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      border-left: 4px solid var(--accent);
-      line-height: 1;
-      padding-left: 12px;
+      font-size: 22px; font-weight: 800; margin-bottom: 20px;
+      padding-left: 14px; line-height: 1; position: relative;
+    }
+    .section-title::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      border-radius: 4px; background: linear-gradient(to bottom, var(--green), var(--pink));
     }
 
-    /* Standard Card Styles */
     .card {
+      position: relative;
       border-radius: var(--radius-xl);
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid var(--border);
+      background: rgba(12, 26, 19, 0.62);
       padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
-        0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      display: flex; flex-direction: column; gap: 12px;
       backdrop-filter: blur(10px);
-      margin-bottom: 24px; /* Space between stacked cards */
+      margin-bottom: 28px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
+    .card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+      background: linear-gradient(135deg, rgba(74, 222, 128, 0.7), rgba(196, 181, 253, 0.7), rgba(249, 168, 212, 0.7));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      opacity: 0.3; transition: opacity 0.35s ease; pointer-events: none;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(196, 181, 253, 0.16); }
+    .card:hover::before { opacity: 1; }
 
-    .card-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .card-tag {
-      font-size: 13px;
-      color: var(--accent);
-      font-family: monospace;
-      margin-bottom: 8px;
-    }
+    .card-title { font-size: 19px; font-weight: 800; color: #fff; }
+    .card-tag { font-size: 13px; color: var(--green-soft); font-family: ui-monospace, monospace; margin-bottom: 8px; }
 
     .card-section-title {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #94a3b8;
-      font-weight: 700;
-      margin-top: 16px;
-      margin-bottom: 6px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-      padding-bottom: 4px;
-      width: fit-content;
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--pink); font-weight: 700;
+      margin-top: 16px; margin-bottom: 6px;
+      border-bottom: 1px solid rgba(196, 181, 253, 0.25);
+      padding-bottom: 4px; width: fit-content;
     }
 
-    .card ul {
-      margin-left: 20px;
-      margin-bottom: 8px;
-      color: #d1d5db;
-      font-size: 14px;
-    }
+    .card ul { margin-left: 20px; margin-bottom: 8px; color: #d6e4db; font-size: 14px; }
+    .card li { margin-bottom: 6px; }
+    .card li::marker { color: var(--green); }
+    .card li strong { color: var(--purple); }
 
-    .card li {
-      margin-bottom: 6px;
-    }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 24px; }
 
-    /* GRID LAYOUT FOR BOTTOM CARDS */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 24px;
-    }
-
-    /* PILLS */
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
+    /* ---------- PILLS ---------- */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .pill {
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      color: var(--accent);
-      font-weight: 500;
+      font-size: 11px; padding: 4px 11px; border-radius: 999px; font-weight: 600;
+      transition: transform 0.2s ease;
     }
+    .pill:hover { transform: translateY(-2px); }
+    .pill:nth-child(3n+1) { background: rgba(74, 222, 128, 0.12); border: 1px solid rgba(74, 222, 128, 0.35); color: var(--green-soft); }
+    .pill:nth-child(3n+2) { background: rgba(196, 181, 253, 0.12); border: 1px solid rgba(196, 181, 253, 0.35); color: var(--purple); }
+    .pill:nth-child(3n)   { background: rgba(249, 168, 212, 0.12); border: 1px solid rgba(249, 168, 212, 0.35); color: var(--pink); }
 
-    /* IMAGE GALLERIES */
+    /* ---------- IMAGE GALLERIES ---------- */
     .project-images {
-      margin: 16px 0;
-      display: grid;
-      gap: 12px;
+      margin: 16px 0; display: grid; gap: 12px;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     }
-/* Force a clean 2-column grid for the tall galleries (HYDEL/Robot/Transtex) */
-.project-images.tall img{
-  background: #fff;     /* makes drawings look intentional */
-  padding: 10px;        /* adds breathing room */
-  object-fit: contain;  /* prevents cropping of drawings */
-}
-
-
-/* On mobile, stack to 1 column */
-@media (max-width: 800px){
-  .project-images.tall{
-    grid-template-columns: 1fr;
-  }
-}
-
-    /* LARGE gallery size (specifically for Stirling Engine) */
-    .project-images.gallery-large {
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    }
-/* Make HYDEL + Robot galleries use wider columns */
-.project-images.tall {
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-}
-
     .project-images img {
-      width: 100%;
-      height: 100%;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      object-fit: cover;
-      aspect-ratio: 4/3; /* default for all images */
-      transition: transform 0.2s ease, border-color 0.2s ease;
-      background: #000;
+      width: 100%; height: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(196, 181, 253, 0.25);
+      object-fit: cover; aspect-ratio: 4/3;
+      background: #000; cursor: zoom-in;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .project-images img:hover {
+      transform: scale(1.025);
+      border-color: var(--pink);
+      box-shadow: 0 10px 30px rgba(249, 168, 212, 0.2);
+    }
+    .project-images.tall { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    .project-images.tall img { background: #fff; padding: 10px; object-fit: contain; aspect-ratio: 1/1; }
+    @media (max-width: 800px) { .project-images.tall { grid-template-columns: 1fr; } }
+
+    /* ---------- LIGHTBOX ---------- */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(4, 10, 7, 0.88); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw; max-height: 90vh; border-radius: 14px; background: #fff;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
     }
 
-  /* 2x taller ONLY for HYDEL enclosure + Robot */
-.project-images.tall img {
-  aspect-ratio: 1/1;
-}
-
-.project-images img:hover {
-  transform: scale(1.02);
-  border-color: var(--accent);
-}
-
+    /* ---------- SCROLL REVEAL ---------- */
+    .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    .js .card.reveal.visible { transition: opacity 0.7s ease, transform 0.35s ease, box-shadow 0.35s ease; }
 
     .footer {
-      margin-top: 40px;
-      padding-top: 20px;
+      margin-top: 40px; padding-top: 20px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
+      font-size: 12px; color: var(--muted); text-align: center;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+
     /* ---------- PRINT FIXES (PDF export) ---------- */
-@media print {
-  /* Ensure backgrounds + colors actually print */
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  /* Remove sticky header behavior in print so it doesn't overlay / repeat weirdly */
-  header.nav {
-    position: static !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-  }
-
-  /* Fix gradient/transparent text disappearing in print (your name becomes blank) */
-  .hero-title span {
-    -webkit-text-fill-color: initial !important;
-    -webkit-background-clip: initial !important;
-    background: none !important;
-    color: var(--accent) !important;
-  }
-
-  /* Optional: reduce heavy effects that can render poorly in PDF */
-  .card, .hero-card {
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-  }
-
-  /* Prevent cards from splitting across pages */
-  .card, .hero, .hero-card {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-}
-
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .aurora, .progress, .lightbox { display: none !important; }
+      header.nav { position: static !important; box-shadow: none !important; backdrop-filter: none !important; }
+      .hero-title span {
+        -webkit-text-fill-color: initial !important; background: none !important;
+        color: #4ade80 !important; animation: none !important;
+      }
+      .card, .hero-card { box-shadow: none !important; backdrop-filter: none !important; }
+      .card, .hero, .hero-card { break-inside: avoid !important; page-break-inside: avoid !important; }
+      .js .reveal { opacity: 1 !important; transform: none !important; }
+    }
   </style>
 </head>
 
 <body>
+  <div class="aurora" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+  <div class="progress" id="progress"></div>
+
   <div class="page">
     <header class="nav">
       <div class="nav-left">
@@ -382,9 +283,10 @@
           <span>Mechanical Engineering Intern Portfolio</span>
         </div>
       </div>
+      <a class="nav-link" href="#projects">Projects ↓</a>
     </header>
 
-    <section class="hero">
+    <section class="hero reveal">
       <div class="hero-text">
         <div class="hero-tag">
           <span class="hero-tag-dot"></span>
@@ -392,86 +294,81 @@
         </div>
         <h1 class="hero-title">Mechanical Design projects by <span>Ladan Abdi</span>.</h1>
         <p class="hero-subtitle">
-          Specializing in mechanism design, CAD modeling, and rapid prototyping using SolidWorks, CATIA V5, and Fusion 360.
+          Specializing in mechanism design, CAD modeling, and rapid prototyping using SolidWorks and CATIA V5.
         </p>
       </div>
 
       <aside class="hero-card">
         <strong>Project Snapshot</strong>
         <ul>
-          <li>Scotch-Yoke Pick & Place Robotic System​</li>
-            <li>Automated indoor plant watering robot</li>
-          <li>Injection-Molded Snap-Fit Shim for Aerodynamic Skirt Assemblies : Internship project </li>
-          <li>Stirling Engine Design </li>
-          <li>Electrical Utility Enclosure Design (100A Socket &amp; Breaker) : Internship project </li>
-          <li>Robotic Inspection device Design </li>
+          <li><a href="#scotch">Scotch-Yoke Pick &amp; Place Robotic System</a></li>
+          <li><a href="#botanical">Automated indoor plant watering robot</a></li>
+          <li><a href="#pulltest">Adhesive Pull-Test Fixture for Skirt Panel Material : Internship project</a></li>
+          <li><a href="#snapfit">Injection-Molded Snap-Fit Shim for Aerodynamic Skirt Assemblies : Internship project</a></li>
+          <li><a href="#enclosure">Electrical Utility Enclosure Design (100A Socket &amp; Breaker) : Internship project</a></li>
         </ul>
       </aside>
     </section>
 
     <section id="projects" class="section">
       <div class="section-title">Projects</div>
-  <!-- Grid Projects -->
-      <article class="card">
-  <h3 class="card-title">Scotch Yoke Manipulation Robot</h3>
-  <p class="card-tag">Mechanical Design · Linkage Synthesis</p>
 
-  <div class="project-images tall">
-    <img src="380CAD.png" alt="Isometric view of the Scotch Yoke robot" />
-    <img src="ME380CADtopview.png" alt="Top view showing the Scotch Yoke linkage" />
-        <img src="IMG_0769.jpg" alt="GRIPPERS" />
- <img src="IMG_0770.jpg" alt="GRIPPERS" />
-    </div>
+      <!-- Scotch Yoke -->
+      <article class="card reveal" id="scotch">
+        <h3 class="card-title">Scotch Yoke Manipulation Robot</h3>
+        <p class="card-tag">Mechanical Design · Linkage Synthesis</p>
 
-  <div class="card-section-title">My Role</div>
-  <ul>
+        <div class="project-images tall">
+          <img src="380CAD.png" alt="Isometric view of the Scotch Yoke robot" />
+          <img src="ME380CADtopview.png" alt="Top view showing the Scotch Yoke linkage" />
+          <img src="IMG_0769.jpg" alt="GRIPPERS" />
+          <img src="IMG_0770.jpg" alt="GRIPPERS" />
+        </div>
 
-    <li><strong>Overview:</strong> Designed and prototyped a high-speed robotic system to automate the sorting of four distinct, "difficult-to-grasp" objects. The system utilizes a unique dual-gripper configuration and a planetary gear mechanism to achieve a placement accuracy of &lt;10mm while meeting a rigorous sub-22-second cycle time. By integrating a lead screw Z-axis and a Scotch-Yoke rotary subsystem, the design successfully balances high-speed throughput with mechanical reliability.</li>
-    
-    <li><strong>Z-Axis Actuation:</strong> Engineered and modeled a lead screw vertical lift system driven by high-torque servos to enable precise object clearance and stable Z-travel.</li>
-    
-    <li><strong>Mechanical Integration:</strong> Coordinated the interface between the vertical travel assembly and the primary Scotch-Yoke linkage, utilizing gussets and increased plate thickness to maintain structural rigidity during high-speed actuation.</li>
-    
-    <li><strong>End-Effector Design:</strong> Sized and integrated MG995 high-torque servos for a dual-gripper system, featuring an underactuated planetary gear expansion mechanism to secure complex geometries.</li>
-    
-    <li><strong>Electronic Packaging:</strong> Developed a custom housing for the Arduino microcontroller and power distribution, prioritizing compact wire management and ease of accessibility for debugging.</li>
-    
-    <li><strong>Prototyping & DFM:</strong> Optimized components for FDM 3D printing (PLA/PETG), focusing on tolerance stack-up for sliding interfaces and standardizing M3 hardware to reduce assembly time and mechanical backlash.</li>
-</ul>
+        <div class="card-section-title">My Role</div>
+        <ul>
+          <li><strong>Overview:</strong> Designed and prototyped a high-speed robotic system to automate the sorting of four distinct, "difficult-to-grasp" objects. The system utilizes a unique dual-gripper configuration and a planetary gear mechanism to achieve a placement accuracy of &lt;10mm while meeting a rigorous sub-22-second cycle time. By integrating a lead screw Z-axis and a Scotch-Yoke rotary subsystem, the design successfully balances high-speed throughput with mechanical reliability.</li>
+          <li><strong>Z-Axis Actuation:</strong> Engineered and modeled a lead screw vertical lift system driven by high-torque servos to enable precise object clearance and stable Z-travel.</li>
+          <li><strong>Mechanical Integration:</strong> Coordinated the interface between the vertical travel assembly and the primary Scotch-Yoke linkage, utilizing gussets and increased plate thickness to maintain structural rigidity during high-speed actuation.</li>
+          <li><strong>End-Effector Design:</strong> Sized and integrated MG995 high-torque servos for a dual-gripper system, featuring an underactuated planetary gear expansion mechanism to secure complex geometries.</li>
+          <li><strong>Electronic Packaging:</strong> Developed a custom housing for the Arduino microcontroller and power distribution, prioritizing compact wire management and ease of accessibility for debugging.</li>
+          <li><strong>Prototyping &amp; DFM:</strong> Optimized components for FDM 3D printing (PLA/PETG), focusing on tolerance stack-up for sliding interfaces and standardizing M3 hardware to reduce assembly time and mechanical backlash.</li>
+        </ul>
 
-<div class="card-section-title">Design Features</div>
-  <ul>
-    <li>Scotch Yoke mechanism for converting rotational motion to pure sinusoidal linear translation.</li>
-    <li>Integrated rack-and-pinion $Z$-stage for vertical pick-and-place capabilities.</li>
-  </ul>
+        <div class="card-section-title">Design Features</div>
+        <ul>
+          <li>Scotch Yoke mechanism for converting rotational motion to pure sinusoidal linear translation.</li>
+          <li>Integrated rack-and-pinion Z-stage for vertical pick-and-place capabilities.</li>
+        </ul>
 
-  <div class="pill-row">
-    <span class="pill">SolidWorks</span>
-    <span class="pill">Rack & Pinion</span>
-    <span class="pill">Linkage Design</span>
-    <span class="pill">DFM/DFA</span>
-    <span class="pill">Arduino</span>
-  </div>
-</article>
+        <div class="pill-row">
+          <span class="pill">SolidWorks</span>
+          <span class="pill">Rack &amp; Pinion</span>
+          <span class="pill">Linkage Design</span>
+          <span class="pill">DFM/DFA</span>
+          <span class="pill">Arduino</span>
+        </div>
+      </article>
+
+      <!-- Botanical Bot -->
       <div class="cards-grid">
-        <article class="card">
+        <article class="card reveal" id="botanical">
           <h3 class="card-title">Botanical Bot</h3>
           <p class="card-tag">Automated Irrigation · Mechatronics</p>
 
-              <div class="project-images tall">
-             <img src="bot-3.jpg" alt="Sensor detail" />
+          <div class="project-images tall">
+            <img src="bot-3.jpg" alt="Sensor detail" />
             <img src="bot-1.png" alt="Botanical Bot full view" />
             <img src="bot-2.jpg" alt="Peristaltic pump" />
-          
           </div>
 
           <div class="card-section-title">My Role</div>
           <ul>
-      <li><strong>Mechanical Design:</strong> Engineered a custom 3-roller peristaltic pump mechanism, optimizing for consistent flow rate and tube longevity.</li>
-<li><strong>Rapid Prototyping:</strong> Developed custom 3D-printed housings and high-precision bearing supports to minimize mechanical friction.</li>
-<li><strong>Systems Integration:</strong> Integrated servo-motors and linear actuators for precise fluid regulation and automated flow control.</li>
-<li><strong>Embedded Programming:</strong> Programmed  robot kinematics and motion profiles using <strong>RobotC</strong> to coordinate multi-axis movements.</li>
-<li><strong>Closed-Loop Control:</strong> Implemented ultrasonic sensors to dynamically detect target height and disperse water with variable-volume accuracy.</li>
+            <li><strong>Mechanical Design:</strong> Engineered a custom 3-roller peristaltic pump mechanism, optimizing for consistent flow rate and tube longevity.</li>
+            <li><strong>Rapid Prototyping:</strong> Developed custom 3D-printed housings and high-precision bearing supports to minimize mechanical friction.</li>
+            <li><strong>Systems Integration:</strong> Integrated servo-motors and linear actuators for precise fluid regulation and automated flow control.</li>
+            <li><strong>Embedded Programming:</strong> Programmed robot kinematics and motion profiles using <strong>RobotC</strong> to coordinate multi-axis movements.</li>
+            <li><strong>Closed-Loop Control:</strong> Implemented ultrasonic sensors to dynamically detect target height and disperse water with variable-volume accuracy.</li>
           </ul>
 
           <div class="card-section-title">Results</div>
@@ -489,146 +386,132 @@
         </article>
       </div>
     </section>
-      <!-- Transtex Internship Project: Injection-Molded Snap-Fit Shim -->
-<article class="card">
-  <h3 class="card-title">Injection-Molded Snap-Fit Shim for Aerodynamic Skirt Assemblies : Internship project </h3>
-  <p class="card-tag">SolidWorks · Injection Molding · DFM/DFA</p>
 
-  <div class="project-images tall">
-    <img src="transtex1.png" alt="Engineering drawing" />
-    <img src="transtex2.png" alt="Assembly model" />
-    <img src="transtex3.jpg" alt="Design calculations" />
-     <img src="transtex4.png" alt="Design calculations" />
-  </div>
+    <!-- Transtex Internship Project: Adhesive Pull-Test Fixture -->
+    <article class="card reveal" id="pulltest">
+      <h3 class="card-title">Adhesive Pull-Test Fixture for Skirt Panel Material : Internship project</h3>
+      <p class="card-tag">Test Fixture Design · DOE · Load Cell · DAQ</p>
 
-  <div class="card-section-title">Context</div>
-  <ul>
-    <li>Aerodynamic skirt assemblies use shims to maintain alignment and transfer loads through the bracket mounting system.</li>
-  </ul>
-
-  <div class="card-section-title">Objective</div>
-  <ul>
-    <li>Redesigned an aluminum shim into a snap-fit, injection-molded nylon component compatible with existing skirt hardware.</li>
-    <li>Met load requirements, long-term durability targets, and manufacturability constraints without complex tooling.</li>
-  </ul>
-
-  <div class="card-section-title">Design, Prototyping &amp; Testing</div>
-  <ul>
-<li><strong>Analytical Validation:</strong> Performed hand calculations to size undercuts and estimate insertion forces, ensuring strain remained within the elastic limits of the specified Nylon 6/6.</li>
-<li><strong>Design for Manufacturing (DFM):</strong> Optimized geometry with draft angles, uniform wall thickness, and controlled undercuts to minimize tooling complexity and reduce cycle-time variance.</li>
-<li><strong>Modular Tooling:</strong> Engineered interchangeable mold inserts to accommodate multiple design variants, significantly reducing capital expenditure on tooling.</li>
-<li><strong>Prototyping & Verification:</strong> Validated assembly kinematics and interference fits using high-fidelity 3D-printed prototypes prior to final tool release.</li>
-  </ul>
- <div class="card-section-title">Results</div>
-          <ul>
-            <li>Reduced assembly time from 20 minutes to under 5.</li>
-             <li>Lowered material costs by over $12 000, reducing weight by 35%, and simplifying supplier logistics.</li>
-    
-          </ul>
-  <div class="pill-row">
-    <span class="pill">Injection molding</span>
-    <span class="pill">Snap-fit design</span>
-    <span class="pill">DFM/DFA</span>
-    <span class="pill">Prototyping</span>
-      <span class="pill">SolidWorks</span>
-  </div>
-</article>
-
-
-      <!-- Stirling Engine -->
-      <article class="card">
-        <h3 class="card-title">Stirling Engine Mechanical Design</h3>
-        <p class="card-tag">Engine · SolidWorks · 3D-Model</p>
-
-        <div class="project-images gallery-large">
-          <img src="sterling drawing.png" alt="Sterling engine drawing" />
-          <img src="sterling1.png" alt="Sterling engine view 1" />
-          <img src="sterling3.png" alt="Sterling engine view 3" />
-          <img src="sterling4.png" alt="Sterling engine view 4" />
-          <img src="sterling5.png" alt="Sterling engine view 5" />
-          
-        </div>
-
-        <div class="card-section-title">Project Background</div>
-        <ul>
-          <li>
-            Objective: To design and model a functional Alpha-type Stirling engine, focusing on precise linkage kinematics and thermal-to-mechanical energy conversion.
-          </li>
-        </ul>
-
-        <div class="card-section-title">Key Technical Features</div>
-        <ul>
-         <li><strong>Virtual Prototyping:</strong> Developed a high-fidelity 3D model of a 3-roller peristaltic pump in <strong>SolidWorks</strong>, focusing on the kinematic relationship between the rotor and the occlusion bed.</li>
-<li><strong>DFM & DFA Optimization:</strong> Applied Design for Manufacturing (DFM) principles to the pump housing to ensure 3D-printability and utilized Design for Assembly (DFA) to standardize M-series fasteners, reducing part count and assembly time.</li>
-<li><strong>Mechanical Clearance Validation:</strong> Conducted static interference checks to verify the precise squeeze (occlusion) on the tubing, ensuring a theoretical seal without over-stressing the motor.</li>
-        </ul>
-      </article>
-
-      <!-- Utility Enclosure -->
-      <article class="card">
-        <h3 class="card-title">100 AMP SOCKET &amp; BREAKER : Internship project</h3>
-        <p class="card-tag">SolidWorks · Sheet Metal · Utility Hardware</p>
-
-        <!-- ADD tall class here -->
-        <div class="project-images tall">
-          <img src="HYDEL1.jpg" alt="Enclosure assembled" />
-          <img src="HYDEL2.PNG" alt="Internal layout configurations" />
-        </div>
-
-        <div class="card-section-title">Background</div>
-<ul>
-  <li><strong>Parametric Product Modeling:</strong> Engineered high-fidelity, parametric 3D models of residential and industrial meter sockets, serving as the critical interface between grid utility power and building electrical systems.</li>
-  <li><strong>Parametric Mechanical Design:</strong> Engineered a master "seed" model in <strong>SolidWorks</strong> that utilizes global variables to drive enclosure dimensions, ensuring 100% geometric consistency across size ranges.</li>
-  <li><strong>Configuration Management :</strong> Developed a sophisticated configuration matrix to manage diverse amperage ratings, automatically adjusting internal component spacing and mounting hole patterns.</li>
-  <li><strong>BOM Automation:</strong> Integrated <strong>Design Tables</strong> to link 3D geometry directly to the Bill of Materials, ensuring that fasteners, brackets, and sub-components update instantly as configurations change.</li>
-</ul>
-
-<div class="card-section-title">Results</div>
-<ul>
-  <li><strong>Dynamic Assembly Generation:</strong> Streamlined the creation of amperage-specific assemblies, reducing the engineering lead time for new product variants by over 50%.</li>
-  <li><strong>Manufacturing Accuracy:</strong> Eliminated manual data entry errors in BOMs and flat-pattern exports, ensuring CSA-compliant production and reduced scrap rates.</li>
-</ul>
-
-        <div class="pill-row">
-          <span class="pill">SolidWorks</span>
-          <span class="pill">Sheet metal</span>
-          <span class="pill">Parametric CAD</span>
-          <span class="pill">DFM</span>
-        </div>
-      </article>
-
-    
-
-    <!-- Robotic Inspection (kept OUTSIDE projects section to match your order) -->
-    <article class="card">
-      <h3 class="card-title">Robotic Camera Inspection System</h3>
-      <p class="card-tag">Camera · Fusion 360 · 3D-Printed Prototype</p>
-
-      <!-- ADD tall class here -->
       <div class="project-images tall">
-        <img src="robot-assy RENDER.jpg" alt="Robotic Camera Render" />
-        <img src="robot-camera-assembly.png" alt="Robotic Camera Close-up" />
-        <img src="robot-camera-assembly2.png" alt="Technical Drawing" />
+        <img src="transtex-pull-fixture.jpg" alt="Motorized adhesive pull-test fixture with load cell, DAQ, and power supply" />
+        <img src="transtex-pull-test-setup.jpg" alt="Adhesive pull-test setup with load cell and clamped skirt panel specimen" />
       </div>
 
-      <div class="card-section-title">Project Background</div>
-<ul>
-  <li><strong>System Architecture:</strong> Engineered an automated camera inspection robot in <strong>Fusion 360</strong>, designed to execute high-precision, repeatable visual inspection cycles.</li>
-  <li><strong>Electromechanical Integration:</strong> Integrated motorized actuators, custom-designed motor mounts, and mechanical linkages to coordinate precise multi-axis camera positioning.</li>
-  <li><strong>Mechanical Reliability:</strong> Incorporated physical hard stops and compliant surfaces to define motion limits and protect sensitive camera hardware during high-speed actuation.</li>
-</ul>
+      <div class="card-section-title">Context</div>
+      <ul>
+        <li>A new material was being introduced for the aerodynamic skirt panels, and the adhesive bond needed to be validated before it could replace the existing material.</li>
+      </ul>
 
-<div class="card-section-title">Key Responsibilities</div>
-<ul>
-  <li><strong>Kinematic Modeling:</strong> Developed 3D CAD models for high-stress structural joints and mounting hardware, ensuring proper clearances for wire routing and motor torque delivery.</li>
-  <li><strong>Motion Validation:</strong> Simulated actuation ranges and linkage kinematics within Fusion 360 to verify field-of-view (FOV) coverage and eliminate mechanical interference.</li>
-  <li><strong>Collaborative DFM:</strong> Iterated on component geometry with to optimize for manufacturability (3D printing/machining) and streamlined final assembly workflows.</li>
-</ul>
+      <div class="card-section-title">Objective</div>
+      <ul>
+        <li>Measure how temperature, humidity, and pull direction affect the adhesive bond on the new skirt panel material.</li>
+      </ul>
+
+      <div class="card-section-title">Fixture &amp; Instrumentation</div>
+      <ul>
+        <li><strong>Fixture Design:</strong> Designed a welded steel pull-test fixture with linear guide rails and toggle clamps to hold specimens in a repeatable position and load the adhesive joint in different pull directions.</li>
+        <li><strong>Actuation:</strong> Motorized linear actuator, powered by a regulated DC supply, to apply the pull load to each specimen.</li>
+        <li><strong>Force Sensing:</strong> In-line S-type load cell measuring pull force through to failure.</li>
+        <li><strong>Data Acquisition:</strong> DATAQ DI-2108 USB data acquisition unit recording the load cell signal for each test.</li>
+        <li><strong>Signal Processing:</strong> Processed the load-time signal to extract peak pull force for comparison across test conditions.</li>
+      </ul>
+
+      <div class="card-section-title">Experiment Design</div>
+      <ul>
+        <li>Designed and ran a Design of Experiments (DOE) varying temperature, humidity, and exposure time, with pull direction as a further test condition.</li>
+        <li>Compared adhesive performance across conditions to identify which combinations the new material handled worst.</li>
+      </ul>
+
+      <div class="card-section-title">Results</div>
+      <ul>
+        <li>The new material showed the weakest adhesive performance at low temperatures and after long exposure to humidity.</li>
+      </ul>
 
       <div class="pill-row">
-        <span class="pill">Fusion 360</span>
-        <span class="pill">Motor Integration</span>
-        <span class="pill">Mechanical Design</span>
+        <span class="pill">Fixture Design</span>
+        <span class="pill">DOE</span>
+        <span class="pill">Load Cell</span>
+        <span class="pill">DAQ</span>
+        <span class="pill">Signal Processing</span>
+        <span class="pill">Adhesive Testing</span>
+      </div>
+    </article>
+
+    <!-- Transtex Internship Project: Injection-Molded Snap-Fit Shim -->
+    <article class="card reveal" id="snapfit">
+      <h3 class="card-title">Injection-Molded Snap-Fit Shim for Aerodynamic Skirt Assemblies : Internship project</h3>
+      <p class="card-tag">SolidWorks · Injection Molding · DFM/DFA</p>
+
+      <div class="project-images tall">
+        <img src="transtex1.png" alt="Engineering drawing" />
+        <img src="transtex2.png" alt="Assembly model" />
+        <img src="transtex3.jpg" alt="Design calculations" />
+        <img src="transtex4.png" alt="Design calculations" />
+      </div>
+
+      <div class="card-section-title">Context</div>
+      <ul>
+        <li>Aerodynamic skirt assemblies use shims to maintain alignment and transfer loads through the bracket mounting system.</li>
+      </ul>
+
+      <div class="card-section-title">Objective</div>
+      <ul>
+        <li>Redesigned an aluminum shim into a snap-fit, injection-molded nylon component compatible with existing skirt hardware.</li>
+        <li>Met load requirements, long-term durability targets, and manufacturability constraints without complex tooling.</li>
+      </ul>
+
+      <div class="card-section-title">Design, Prototyping &amp; Testing</div>
+      <ul>
+        <li><strong>Analytical Validation:</strong> Performed hand calculations to size undercuts and estimate insertion forces, ensuring strain remained within the elastic limits of the specified Nylon 6/6.</li>
+        <li><strong>Design for Manufacturing (DFM):</strong> Optimized geometry with draft angles, uniform wall thickness, and controlled undercuts to minimize tooling complexity and reduce cycle-time variance.</li>
+        <li><strong>Modular Tooling:</strong> Engineered interchangeable mold inserts to accommodate multiple design variants, significantly reducing capital expenditure on tooling.</li>
+        <li><strong>Prototyping &amp; Verification:</strong> Validated assembly kinematics and interference fits using high-fidelity 3D-printed prototypes prior to final tool release.</li>
+      </ul>
+
+      <div class="card-section-title">Results</div>
+      <ul>
+        <li>Reduced assembly time from 20 minutes to under 5.</li>
+        <li>Lowered material costs by over $12 000, reducing weight by 35%, and simplifying supplier logistics.</li>
+      </ul>
+
+      <div class="pill-row">
+        <span class="pill">Injection molding</span>
+        <span class="pill">Snap-fit design</span>
+        <span class="pill">DFM/DFA</span>
+        <span class="pill">Prototyping</span>
+        <span class="pill">SolidWorks</span>
+      </div>
+    </article>
+
+    <!-- Utility Enclosure -->
+    <article class="card reveal" id="enclosure">
+      <h3 class="card-title">100 AMP SOCKET &amp; BREAKER : Internship project</h3>
+      <p class="card-tag">SolidWorks · Sheet Metal · Utility Hardware</p>
+
+      <div class="project-images tall">
+        <img src="HYDEL1.jpg" alt="Enclosure assembled" />
+        <img src="HYDEL2.PNG" alt="Internal layout configurations" />
+      </div>
+
+      <div class="card-section-title">Background</div>
+      <ul>
+        <li><strong>Parametric Product Modeling:</strong> Engineered high-fidelity, parametric 3D models of residential and industrial meter sockets, serving as the critical interface between grid utility power and building electrical systems.</li>
+        <li><strong>Parametric Mechanical Design:</strong> Engineered a master "seed" model in <strong>SolidWorks</strong> that utilizes global variables to drive enclosure dimensions, ensuring 100% geometric consistency across size ranges.</li>
+        <li><strong>Configuration Management:</strong> Developed a sophisticated configuration matrix to manage diverse amperage ratings, automatically adjusting internal component spacing and mounting hole patterns.</li>
+        <li><strong>BOM Automation:</strong> Integrated <strong>Design Tables</strong> to link 3D geometry directly to the Bill of Materials, ensuring that fasteners, brackets, and sub-components update instantly as configurations change.</li>
+      </ul>
+
+      <div class="card-section-title">Results</div>
+      <ul>
+        <li><strong>Dynamic Assembly Generation:</strong> Streamlined the creation of amperage-specific assemblies, reducing the engineering lead time for new product variants by over 50%.</li>
+        <li><strong>Manufacturing Accuracy:</strong> Eliminated manual data entry errors in BOMs and flat-pattern exports, ensuring CSA-compliant production and reduced scrap rates.</li>
+      </ul>
+
+      <div class="pill-row">
+        <span class="pill">SolidWorks</span>
+        <span class="pill">Sheet metal</span>
+        <span class="pill">Parametric CAD</span>
+        <span class="pill">DFM</span>
       </div>
     </article>
 
@@ -637,8 +520,51 @@
     </footer>
   </div>
 
+  <div class="lightbox" id="lightbox"><img id="lightbox-img" alt="" /></div>
+
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Scroll progress bar
+    const bar = document.getElementById("progress");
+    function updateProgress() {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    // Scroll reveal
+    const items = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach((el) => io.observe(el));
+    } else {
+      items.forEach((el) => el.classList.add("visible"));
+    }
+
+    // Click-to-zoom lightbox
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    document.querySelectorAll(".project-images img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add("open");
+      });
+    });
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lb.classList.remove("open");
+    });
   </script>
 </body>
 </html>
