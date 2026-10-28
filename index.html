@@ -7,17 +7,19 @@
   <script>document.documentElement.classList.add("js");</script>
   <style>
     :root {
-      --bg: #06100c;
-      --green: #4ade80;
-      --green-soft: #86efac;
-      --purple: #c4b5fd;
-      --pink: #f9a8d4;
-      --text: #ecf5ef;
-      --muted: #9db3a6;
-      --border: rgba(196, 181, 253, 0.18);
+      --bg: #e3ebdc;          /* light sage */
+      --bg-soft: #edf3e7;
+      --card: rgba(255, 255, 255, 0.62);
+      --green: #2f8f5b;
+      --green-soft: #3f9c6a;
+      --purple: #7a68c9;
+      --pink: #d4528c;
+      --text: #1f2d24;
+      --muted: #5b6f61;
+      --border: rgba(122, 104, 201, 0.22);
       --radius-xl: 22px;
-      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.55);
-      --grad: linear-gradient(100deg, #4ade80, #c4b5fd 55%, #f9a8d4);
+      --shadow-soft: 0 14px 34px rgba(60, 90, 70, 0.14);
+      --grad: linear-gradient(100deg, #3aa66f, #8f7de0 55%, #ec7fb0);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,12 +36,12 @@
 
     a { color: inherit; text-decoration: none; }
 
-    /* ---------- BACKGROUND AURORA ---------- */
+    /* ---------- BACKGROUND AURORA (soft pastel) ---------- */
     .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-    .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.35; animation: float 22s ease-in-out infinite; }
-    .blob.b1 { width: 480px; height: 480px; background: #22c55e; top: -120px; left: -100px; }
-    .blob.b2 { width: 420px; height: 420px; background: #a78bfa; top: 30%; right: -140px; animation-delay: -7s; }
-    .blob.b3 { width: 380px; height: 380px; background: #f472b6; bottom: -120px; left: 25%; animation-delay: -13s; opacity: 0.28; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.55; animation: float 22s ease-in-out infinite; }
+    .blob.b1 { width: 480px; height: 480px; background: #b9e0c3; top: -120px; left: -100px; }
+    .blob.b2 { width: 420px; height: 420px; background: #d7cdf7; top: 30%; right: -140px; animation-delay: -7s; }
+    .blob.b3 { width: 380px; height: 380px; background: #f8cfe2; bottom: -120px; left: 25%; animation-delay: -13s; opacity: 0.5; }
     @keyframes float {
       0%, 100% { transform: translate(0, 0) scale(1); }
       33% { transform: translate(60px, 40px) scale(1.1); }
@@ -56,28 +58,29 @@
       position: sticky; top: 12px; z-index: 100;
       margin-bottom: 32px; padding: 12px 20px;
       border-radius: 999px;
-      background: rgba(10, 22, 16, 0.7);
+      background: rgba(244, 249, 240, 0.8);
       border: 1px solid var(--border);
       backdrop-filter: blur(18px);
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
       box-shadow: var(--shadow-soft);
     }
     .nav-left { display: flex; align-items: center; gap: 12px; }
     .nav-logo {
       width: 36px; height: 36px; border-radius: 999px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 18px; font-weight: 800; color: #06100c;
+      font-size: 18px; font-weight: 800; color: #fff;
       background: var(--grad);
     }
     .nav-title { display: flex; flex-direction: column; line-height: 1.2; }
     .nav-title span:first-child { font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
     .nav-title span:last-child { font-size: 12px; color: var(--muted); }
+    .nav-links { display: flex; gap: 8px; }
     .nav-link {
       font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px;
-      border: 1px solid rgba(74, 222, 128, 0.4); color: var(--green-soft);
+      border: 1px solid rgba(47, 143, 91, 0.45); color: var(--green);
       transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
     }
-    .nav-link:hover { background: var(--green); color: #06100c; transform: translateY(-1px); }
+    .nav-link:hover { background: var(--green); color: #fff; transform: translateY(-1px); }
 
     /* ---------- HERO ---------- */
     .hero {
@@ -85,25 +88,25 @@
       display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
       gap: 32px; align-items: center;
     }
-    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; } }
+    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; } .nav-links { display: none; } }
 
     .hero-text { display: flex; flex-direction: column; gap: 16px; }
 
     .hero-tag {
       font-size: 13px; display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 12px; border-radius: 999px;
-      background: rgba(249, 168, 212, 0.08);
-      border: 1px solid rgba(249, 168, 212, 0.35);
-      width: fit-content; color: var(--pink);
+      background: rgba(212, 82, 140, 0.08);
+      border: 1px solid rgba(212, 82, 140, 0.35);
+      width: fit-content; color: var(--pink); font-weight: 600;
     }
     .hero-tag-dot {
       width: 8px; height: 8px; border-radius: 999px; background: var(--green);
-      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.2);
+      box-shadow: 0 0 0 4px rgba(47, 143, 91, 0.2);
       animation: pulse 2s ease-in-out infinite;
     }
     @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25); }
-      50% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+      0%, 100% { box-shadow: 0 0 0 3px rgba(47, 143, 91, 0.28); }
+      50% { box-shadow: 0 0 0 8px rgba(47, 143, 91, 0); }
     }
 
     .hero-title { font-size: clamp(32px, 5vw, 46px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
@@ -119,7 +122,7 @@
 
     .hero-card {
       border-radius: 20px; padding: 20px; font-size: 14px;
-      background: rgba(12, 26, 19, 0.7);
+      background: var(--card);
       border: 1px solid var(--border);
       backdrop-filter: blur(12px);
       box-shadow: var(--shadow-soft);
@@ -133,8 +136,8 @@
     }
     .hero-card li a:hover {
       color: var(--text); transform: translateX(6px);
-      background: rgba(196, 181, 253, 0.08);
-      border-color: rgba(196, 181, 253, 0.35);
+      background: rgba(122, 104, 201, 0.09);
+      border-color: rgba(122, 104, 201, 0.35);
     }
 
     /* ---------- SECTIONS & CARDS ---------- */
@@ -152,52 +155,81 @@
     .card {
       position: relative;
       border-radius: var(--radius-xl);
-      background: rgba(12, 26, 19, 0.62);
+      background: var(--card);
       padding: 24px;
       display: flex; flex-direction: column; gap: 12px;
       backdrop-filter: blur(10px);
       margin-bottom: 28px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 22px rgba(60, 90, 70, 0.1);
       transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
     .card::before {
       content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
-      background: linear-gradient(135deg, rgba(74, 222, 128, 0.7), rgba(196, 181, 253, 0.7), rgba(249, 168, 212, 0.7));
+      background: linear-gradient(135deg, rgba(58, 166, 111, 0.8), rgba(143, 125, 224, 0.8), rgba(236, 127, 176, 0.8));
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor; mask-composite: exclude;
-      opacity: 0.3; transition: opacity 0.35s ease; pointer-events: none;
+      opacity: 0.35; transition: opacity 0.35s ease; pointer-events: none;
     }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(196, 181, 253, 0.16); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(122, 104, 201, 0.18); }
     .card:hover::before { opacity: 1; }
 
-    .card-title { font-size: 19px; font-weight: 800; color: #fff; }
-    .card-tag { font-size: 13px; color: var(--green-soft); font-family: ui-monospace, monospace; margin-bottom: 8px; }
+    .card-title { font-size: 19px; font-weight: 800; color: var(--text); }
+    .card-tag { font-size: 13px; color: var(--green); font-family: ui-monospace, monospace; margin-bottom: 8px; font-weight: 600; }
 
     .card-section-title {
       font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
       color: var(--pink); font-weight: 700;
       margin-top: 16px; margin-bottom: 6px;
-      border-bottom: 1px solid rgba(196, 181, 253, 0.25);
+      border-bottom: 1px solid rgba(122, 104, 201, 0.3);
       padding-bottom: 4px; width: fit-content;
     }
 
-    .card ul { margin-left: 20px; margin-bottom: 8px; color: #d6e4db; font-size: 14px; }
+    .card ul { margin-left: 20px; margin-bottom: 8px; color: #2f4036; font-size: 14px; }
     .card li { margin-bottom: 6px; }
     .card li::marker { color: var(--green); }
     .card li strong { color: var(--purple); }
 
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 24px; }
 
+    /* ---------- EXPERIENCE ---------- */
+    .exp-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .logo-box {
+      width: 64px; height: 64px; flex: 0 0 64px;
+      border-radius: 14px; background: #fff;
+      border: 1px solid rgba(122, 104, 201, 0.25);
+      box-shadow: 0 4px 12px rgba(60, 90, 70, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+    }
+    .logo-box img { width: 100%; height: 100%; padding: 8px; object-fit: contain; display: block; }
+    .logo-box .fallback {
+      display: none; position: absolute; inset: 0;
+      align-items: center; justify-content: center;
+      font-weight: 800; font-size: 20px; color: #fff; background: var(--grad);
+    }
+    .logo-box.no-img .fallback { display: flex; }
+    .logo-box.no-img img { display: none; }
+    .exp-meta { flex: 1; min-width: 200px; }
+    .exp-company { font-size: 19px; font-weight: 800; line-height: 1.2; }
+    .exp-role { font-size: 14px; color: var(--muted); }
+    .exp-date {
+      font-size: 12px; font-weight: 700; color: var(--purple);
+      background: rgba(122, 104, 201, 0.1); border: 1px solid rgba(122, 104, 201, 0.3);
+      padding: 4px 12px; border-radius: 999px; white-space: nowrap;
+    }
+    .exp-loc { font-size: 12px; color: var(--muted); }
+    .exp-summary { font-size: 14px; color: #2f4036; }
+
     /* ---------- PILLS ---------- */
     .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .pill {
-      font-size: 11px; padding: 4px 11px; border-radius: 999px; font-weight: 600;
+      font-size: 11px; padding: 4px 11px; border-radius: 999px; font-weight: 700;
       transition: transform 0.2s ease;
     }
     .pill:hover { transform: translateY(-2px); }
-    .pill:nth-child(3n+1) { background: rgba(74, 222, 128, 0.12); border: 1px solid rgba(74, 222, 128, 0.35); color: var(--green-soft); }
-    .pill:nth-child(3n+2) { background: rgba(196, 181, 253, 0.12); border: 1px solid rgba(196, 181, 253, 0.35); color: var(--purple); }
-    .pill:nth-child(3n)   { background: rgba(249, 168, 212, 0.12); border: 1px solid rgba(249, 168, 212, 0.35); color: var(--pink); }
+    .pill:nth-child(3n+1) { background: rgba(47, 143, 91, 0.12); border: 1px solid rgba(47, 143, 91, 0.4); color: #226b44; }
+    .pill:nth-child(3n+2) { background: rgba(122, 104, 201, 0.12); border: 1px solid rgba(122, 104, 201, 0.4); color: #5b49a8; }
+    .pill:nth-child(3n)   { background: rgba(212, 82, 140, 0.1); border: 1px solid rgba(212, 82, 140, 0.4); color: #b03a72; }
 
     /* ---------- IMAGE GALLERIES ---------- */
     .project-images {
@@ -207,15 +239,15 @@
     .project-images img {
       width: 100%; height: 100%;
       border-radius: 12px;
-      border: 1px solid rgba(196, 181, 253, 0.25);
+      border: 1px solid rgba(122, 104, 201, 0.3);
       object-fit: cover; aspect-ratio: 4/3;
-      background: #000; cursor: zoom-in;
+      background: #fff; cursor: zoom-in;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .project-images img:hover {
       transform: scale(1.025);
       border-color: var(--pink);
-      box-shadow: 0 10px 30px rgba(249, 168, 212, 0.2);
+      box-shadow: 0 10px 30px rgba(212, 82, 140, 0.22);
     }
     .project-images.tall { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
     .project-images.tall img { background: #fff; padding: 10px; object-fit: contain; aspect-ratio: 1/1; }
@@ -224,13 +256,13 @@
     /* ---------- LIGHTBOX ---------- */
     .lightbox {
       position: fixed; inset: 0; z-index: 300;
-      background: rgba(4, 10, 7, 0.88); backdrop-filter: blur(6px);
+      background: rgba(227, 235, 220, 0.93); backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
     .lightbox img {
       max-width: 94vw; max-height: 90vh; border-radius: 14px; background: #fff;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 20px 60px rgba(60, 90, 70, 0.3);
     }
 
     /* ---------- SCROLL REVEAL ---------- */
@@ -257,7 +289,7 @@
       header.nav { position: static !important; box-shadow: none !important; backdrop-filter: none !important; }
       .hero-title span {
         -webkit-text-fill-color: initial !important; background: none !important;
-        color: #4ade80 !important; animation: none !important;
+        color: #2f8f5b !important; animation: none !important;
       }
       .card, .hero-card { box-shadow: none !important; backdrop-filter: none !important; }
       .card, .hero, .hero-card { break-inside: avoid !important; page-break-inside: avoid !important; }
@@ -283,7 +315,10 @@
           <span>Mechanical Engineering Portfolio</span>
         </div>
       </div>
-      <a class="nav-link" href="#projects">Projects ↓</a>
+      <nav class="nav-links">
+        <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#projects">Projects</a>
+      </nav>
     </header>
 
     <section class="hero reveal">
@@ -310,6 +345,113 @@
       </aside>
     </section>
 
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience" class="section">
+      <div class="section-title">Work Experience</div>
+
+      <!-- Tesla -->
+      <article class="card reveal">
+        <div class="exp-head">
+          <div class="logo-box">
+            <img src="logo-tesla.png" data-fallback="https://www.google.com/s2/favicons?domain=tesla.com&amp;sz=128" alt="Tesla logo" />
+            <span class="fallback">T</span>
+          </div>
+          <div class="exp-meta">
+            <div class="exp-company">Tesla</div>
+            <div class="exp-role">Manufacturing Engineering Intern, Drive Unit Assembly</div>
+            <div class="exp-loc">Sparks, USA</div>
+          </div>
+          <span class="exp-date">05/2026 – 08/2026</span>
+        </div>
+        <p class="exp-summary">Designed tools and fixtures for Drive Unit assembly on the Tesla Semi pilot line.</p>
+      </article>
+
+      <!-- Siemens Energy -->
+      <article class="card reveal">
+        <div class="exp-head">
+          <div class="logo-box">
+            <img src="logo-siemens-energy.png" data-fallback="https://www.google.com/s2/favicons?domain=siemens-energy.com&amp;sz=128" alt="Siemens Energy logo" />
+            <span class="fallback">S</span>
+          </div>
+          <div class="exp-meta">
+            <div class="exp-company">Siemens Energy</div>
+            <div class="exp-role">Mechanical Engineering Intern</div>
+            <div class="exp-loc">Montreal, Canada</div>
+          </div>
+          <span class="exp-date">09/2025 – 12/2025</span>
+        </div>
+        <p class="exp-summary">Analyzed turbine engine failures and modeled blade creep to support repair and overhaul decisions.</p>
+      </article>
+
+      <!-- Transtex -->
+      <article class="card reveal">
+        <div class="exp-head">
+          <div class="logo-box">
+            <img src="logo-transtex.png" data-fallback="https://www.google.com/s2/favicons?domain=transtexcomposite.com&amp;sz=128" alt="Transtex logo" />
+            <span class="fallback">T</span>
+          </div>
+          <div class="exp-meta">
+            <div class="exp-company">Transtex</div>
+            <div class="exp-role">Semi-Trailer Aerodynamics, R&amp;D Engineering Intern</div>
+            <div class="exp-loc">Montreal, Canada</div>
+          </div>
+          <span class="exp-date">01/2025 – 05/2025</span>
+        </div>
+        <p class="exp-summary">R&amp;D at a maker of aerodynamic skirts for semi-trailers: designed test fixtures and redesigned skirt parts.</p>
+      </article>
+
+      <!-- Hydel -->
+      <article class="card reveal">
+        <div class="exp-head">
+          <div class="logo-box">
+            <img src="logo-hydel.png" data-fallback="https://www.google.com/s2/favicons?domain=hydel.com&amp;sz=128" alt="Hydel logo" />
+            <span class="fallback">H</span>
+          </div>
+          <div class="exp-meta">
+            <div class="exp-company">Hydel Inc</div>
+            <div class="exp-role">Mechanical Engineering Intern</div>
+            <div class="exp-loc">Vaughan, Canada</div>
+          </div>
+          <span class="exp-date">05/2024 – 08/2024</span>
+        </div>
+        <p class="exp-summary">Engineering at a maker of electrical meter sockets and utility enclosures: fixed production issues and set up a testing lab.</p>
+      </article>
+
+      <!-- Woodbridge -->
+      <article class="card reveal">
+        <div class="exp-head">
+          <div class="logo-box">
+            <img src="logo-woodbridge.png" data-fallback="https://www.google.com/s2/favicons?domain=woodbridgegroup.com&amp;sz=128" alt="The Woodbridge Group logo" />
+            <span class="fallback">W</span>
+          </div>
+          <div class="exp-meta">
+            <div class="exp-company">The Woodbridge Group</div>
+            <div class="exp-role">Mechanical Lab Assistant Co-op</div>
+            <div class="exp-loc">Vaughan, Canada</div>
+          </div>
+          <span class="exp-date">09/2023 – 12/2023</span>
+        </div>
+        <p class="exp-summary">Lab co-op running mechanical tests on polyurethane materials to ISO and SAE standards.</p>
+      </article>
+
+      <!-- Education -->
+      <article class="card reveal">
+        <div class="exp-head">
+          <div class="logo-box">
+            <img src="logo-waterloo.png" data-fallback="https://www.google.com/s2/favicons?domain=uwaterloo.ca&amp;sz=128" alt="University of Waterloo logo" />
+            <span class="fallback">W</span>
+          </div>
+          <div class="exp-meta">
+            <div class="exp-company">University of Waterloo</div>
+            <div class="exp-role">BASc Mechanical Engineering, available for full-time roles starting June 2027</div>
+            <div class="exp-loc">Waterloo, Canada</div>
+          </div>
+          <span class="exp-date">09/2022 – 06/2027</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
     <section id="projects" class="section">
       <div class="section-title">Projects</div>
 
@@ -524,6 +666,23 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Logo loading: use the saved logo file; if missing, try the online favicon; if that fails, show an initial
+    document.querySelectorAll(".logo-box img").forEach((img) => {
+      const box = img.parentElement;
+      const fallback = img.dataset.fallback;
+      let triedFallback = false;
+      const fail = () => {
+        if (!triedFallback && fallback) {
+          triedFallback = true;
+          img.src = fallback;
+        } else {
+          box.classList.add("no-img");
+        }
+      };
+      img.addEventListener("error", fail);
+      if (img.complete && img.naturalWidth === 0) fail();
+    });
 
     // Scroll progress bar
     const bar = document.getElementById("progress");
