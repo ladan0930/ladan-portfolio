@@ -113,11 +113,11 @@
     .exp-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(58, 43, 34, 0.1); }
     .exp-head { display: flex; align-items: center; gap: 14px; }
     .logo-box {
-      width: 64px; height: 64px; flex: 0 0 64px; border-radius: 14px; background: #fff;
+      width: 96px; height: 64px; flex: 0 0 96px; border-radius: 14px; background: #fff;
       border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
       overflow: hidden; position: relative;
     }
-    .logo-box img { width: 100%; height: 100%; padding: 8px; object-fit: contain; display: block; }
+    .logo-box img { width: 100%; height: 100%; padding: 4px; object-fit: contain; display: block; }
     .logo-box .fallback {
       display: none; position: absolute; inset: 0; align-items: center; justify-content: center;
       font-family: var(--serif); font-weight: 700; font-size: 24px; color: var(--cream); background: var(--moss);
@@ -155,6 +155,15 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .gallery img:hover { transform: scale(1.02); box-shadow: 0 10px 24px rgba(58, 43, 34, 0.14); }
+
+    .gallery.natural { align-items: start; }
+    .gallery.natural img { aspect-ratio: auto; height: auto; padding: 6px; background: #fff; }
+    .fig-cap { font-size: 12.5px; color: var(--latte); margin: -12px 0 20px; }
+    .placeholder {
+      border: 2px dashed var(--line); border-radius: 14px; padding: 28px 18px; text-align: center;
+      color: var(--latte); font-size: 13.5px; background: rgba(255, 255, 255, 0.45);
+    }
+    .placeholder strong { display: block; color: var(--espresso); margin-bottom: 4px; }
 
     .proj-body { columns: 2 360px; column-gap: 48px; }
     .block { break-inside: avoid; margin-bottom: 22px; }
@@ -279,11 +288,14 @@
         <a href="#experience">Experience</a>
         <div class="group-label">Projects</div>
         <div class="sub">
+          <a href="#kelp">Kelp Biomass Capstone</a>
           <a href="#scotch">Scotch-Yoke Robot</a>
           <a href="#botanical">Botanical Bot</a>
-          <a href="#pulltest">Adhesive Pull-Test</a>
-          <a href="#snapfit">Snap-Fit Shim</a>
-          <a href="#enclosure">Utility Enclosure</a>
+        </div>
+        <div class="group-label">MEMS</div>
+        <div class="sub">
+          <a href="#mems-vernier">Vernier Gauge Design</a>
+          <a href="#mems-piezo">Piezoelectric Pressure Sensor</a>
         </div>
         <div class="group-label">Say hello</div>
         <a href="#contact">Contact</a>
@@ -415,6 +427,74 @@
       <section id="projects" class="section">
         <div class="section-head"><svg><use href="#cup"/></svg><h2>Projects</h2></div>
 
+        <!-- Kelp Biomass Capstone -->
+        <article class="project" id="kelp">
+          <div class="proj-top">
+            <div>
+              <div class="kicker">Passive Sensing · Mechanical Design</div>
+              <h3>Passive Kelp Biomass Transducer</h3>
+            </div>
+            <div class="proj-meta">
+              <span class="date-pill">Fall 2026</span>
+              <span class="ctx-pill">Capstone · In progress</span>
+            </div>
+          </div>
+
+          <div class="gallery">
+            <img src="kelp-farm-schematic.png" style="aspect-ratio: 1 / 1;" alt="Simplified schematic of a longline kelp farm: buoys at the surface, a longline with kelp hanging below, anchors on the seabed, and the project's gauge mounted on a buoy" />
+            <img src="kelp-piston-cad.png" style="aspect-ratio: 1 / 1;" alt="Labeled Onshape section view of the piston-cylinder pressure gauge: sealed-air cap, clear cylinder, piston, bottom stop ring, mount bracket, and the port holder with mesh still to be modelled" />
+            <img src="kelp-need-background.png" style="aspect-ratio: 1 / 1;" alt="Background figures from the design review: map of the Clayoquot and Barkley Sound region in British Columbia, a tide chart, and diagrams of longline kelp farming" />
+          </div>
+
+          <div class="proj-body">
+            <div class="block">
+              <h4>About Kelp Farming</h4>
+              <p>Kelp is a seaweed grown as a crop in cold coastal water. Seeded twine is wrapped around long horizontal ropes, called longlines, that are often 300&ndash;450 m (1,000&ndash;1,500 ft) long and held at depth by rows of buoys and anchors. The kelp grows over the winter, and in spring farmers haul the lines to the surface and cut it. It goes into food, farming inputs, and other products.</p>
+            </div>
+            <div class="block">
+              <h4>Need and Intended Application</h4>
+              <ul>
+                <li><strong>Background:</strong> Ocean kelp farming in British Columbia, with the Clayoquot and Barkley Sound region, west of Vancouver Island, as the baseline.</li>
+                <li><strong>Project need:</strong> Repeatable kelp-loading data during deployment within a specific oceanographic region.</li>
+                <li><strong>Kelp and CO<sub>2</sub>:</strong> Kelp uses photosynthesis to convert dissolved CO<sub>2</sub> into sugars that build new tissue, accumulating biomass. This supports emission reduction measured in carbon dioxide equivalent, which is used to quantify carbon credits.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>Why Biomass Matters</h4>
+              <p>Harvest timing affects yield, so farmers need to know how much kelp is on the line. Today that usually means regular boat trips, divers, or underwater cameras. Electronic monitoring devices can be costly and hard to maintain, and they need power far from shore. A passive, low-maintenance way to read biomass would help.</p>
+            </div>
+            <div class="block">
+              <h4>Project Goal</h4>
+              <p>Our capstone team is designing a passive, unpowered transducer to measure kelp biomass for Indigenous ocean farms. It has to work in a marine environment with no electronics.</p>
+            </div>
+            <div class="block">
+              <h4>My Concept: Pressure Gauge</h4>
+              <p>I am developing the pressure-based concept: a buoy-mounted piston-cylinder gauge. Water enters through a mesh-covered port at the bottom and pushes a piston against a sealed air volume at the top of a clear cylinder, so the piston position can be read by eye against a scale.</p>
+            </div>
+            <div class="block">
+              <h4>My Role</h4>
+              <ul>
+                <li><strong>Concept &amp; CAD:</strong> Modelled the core assembly in Onshape: clear cylinder, piston, bottom stop ring, sealed-air cap with a plug hole, and a mount bracket with two ring clips.</li>
+                <li><strong>Mounting:</strong> Designed the bracket to hold the cylinder on the buoy, with strap slots planned for the hull.</li>
+                <li><strong>Documentation:</strong> Recorded concepts, tradeoffs, and design decisions in an engineering logbook.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>Next Steps</h4>
+              <ul>
+                <li>Add the port holder with a 150 &micro;m mesh and the face-seal O-ring.</li>
+                <li>Add the piston O-rings and the plug seal, then check sealing and friction.</li>
+                <li>Add the scale plate and M3 set screws on the ring clips, plus fillets on the clip web.</li>
+                <li>Check all dimensions against real parts; current dimensions are placeholders.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">Onshape</span><span class="tag">Concept Design</span><span class="tag">O-Ring Sealing</span><span class="tag">Pressure Sensing</span>
+          </div>
+        </article>
+
         <!-- Scotch Yoke -->
         <article class="project" id="scotch">
           <div class="proj-top">
@@ -429,16 +509,18 @@
           </div>
 
           <div class="gallery">
-            <img src="380CAD.png" alt="Isometric view of the Scotch Yoke robot" />
-            <img src="ME380CADtopview.png" alt="Top view showing the Scotch Yoke linkage" />
-            <img src="IMG_0769.jpg" alt="Gripper" />
-            <img src="IMG_0770.jpg" alt="Gripper" />
+            <img src="scotch-cad-iso.png" alt="Isometric CAD view of the Scotch Yoke robot with dual grippers" />
+            <img src="scotch-in-action.png" alt="Scotch Yoke robot assembled and testing on the bench" />
+            <img src="scotch-zaxis-cad.png" alt="Rack-and-pinion Z-axis assembly in CAD" />
+            <img src="scotch-rack-pinion.png" alt="Pinion gear meshing with the rack in the Z-axis design" />
+            <img src="scotch-integrated-arm.png" alt="Final single integrated rack and arm design" />
+            <img src="IMG_0769.jpg" alt="Dual grippers holding two test objects" />
           </div>
 
           <div class="proj-body">
             <div class="block">
               <h4>Overview</h4>
-              <p>Designed and prototyped a high-speed robotic system to automate the sorting of four distinct, "difficult-to-grasp" objects. A dual-gripper configuration and a planetary gear mechanism achieve a placement accuracy of &lt;10mm within a sub-22-second cycle time. A lead screw Z-axis and a Scotch-Yoke rotary subsystem balance high-speed throughput with mechanical reliability.</p>
+              <p>Designed and prototyped a high-speed robotic system to automate the sorting of four distinct, "difficult-to-grasp" objects. A dual-gripper configuration and a planetary gear mechanism achieve a placement accuracy of &lt;10mm within a sub-22-second cycle time. A rack-and-pinion Z-axis and a Scotch-Yoke rotary subsystem balance high-speed throughput with mechanical reliability.</p>
             </div>
             <div class="block">
               <h4>Design Features</h4>
@@ -448,9 +530,16 @@
               </ul>
             </div>
             <div class="block">
+              <h4>Design Iteration</h4>
+              <ul>
+                <li><strong>Initial design:</strong> Two-part system (rack plus separate arm), which caused misalignment, added complexity, and reduced stiffness.</li>
+                <li><strong>Final design:</strong> Single integrated arm that mounts the grippers, reducing assembly complexity and improving rigidity and alignment.</li>
+              </ul>
+            </div>
+            <div class="block">
               <h4>My Role</h4>
               <ul>
-                <li><strong>Z-Axis Actuation:</strong> Engineered and modeled a lead screw vertical lift system driven by high-torque servos for precise object clearance and stable Z-travel.</li>
+                <li><strong>Z-Axis Mechanism:</strong> Designed and iterated the rack-and-pinion Z-axis that lifts the gripper assembly, sized from load and motor specs, replacing the initial lead screw concept to reduce cost, part count, and integration complexity.</li>
                 <li><strong>Mechanical Integration:</strong> Coordinated the interface between the vertical travel assembly and the primary Scotch-Yoke linkage, using gussets and increased plate thickness to maintain rigidity during high-speed actuation.</li>
                 <li><strong>End-Effector Design:</strong> Sized and integrated MG995 high-torque servos for a dual-gripper system with an underactuated planetary gear expansion mechanism to secure complex geometries.</li>
                 <li><strong>Electronic Packaging:</strong> Developed a custom housing for the Arduino microcontroller and power distribution, prioritizing compact wire management and easy debugging access.</li>
@@ -507,8 +596,117 @@
             <span class="tag">3D Printing</span><span class="tag">Peristaltic Pump</span><span class="tag">Sensors</span><span class="tag">SolidWorks</span>
           </div>
         </article>
+      </section>
 
-       
+      <!-- ================= MEMS ================= -->
+      <section id="mems" class="section">
+        <div class="section-head"><svg><use href="#flower"/></svg><h2>MEMS</h2></div>
+
+        <!-- MEMS: Vernier gauge design -->
+        <article class="project" id="mems-vernier">
+          <div class="proj-top">
+            <div>
+              <div class="kicker">MEMS Fabrication · PolyMUMPs · CoventorWare</div>
+              <h3>Vernier Strain Gauge Design</h3>
+            </div>
+            <div class="proj-meta">
+              <span class="date-pill">Fall 2026</span>
+              <span class="ctx-pill">Course lab</span>
+            </div>
+          </div>
+
+          <div class="gallery natural" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+            <img src="mems-vernier-3d.png" alt="Isometric view of the redesigned Vernier gauge in CoventorWare, showing the substrate and polysilicon beams" />
+            <img src="mems-vernier-teeth.png" alt="Dimensions of the movable and fixed teeth in micrometres, showing the 2 and 2.1 micrometre gaps" />
+          </div>
+          <p class="fig-cap">Left: 3D view of the gauge in CoventorWare. Right: tooth dimensions in &micro;m, with a 2 &micro;m gap on the movable teeth and 2.1 &micro;m on the fixed teeth.</p>
+
+          <div class="proj-body">
+            <div class="block">
+              <h4>Objective</h4>
+              <p>Design a Vernier gauge with finer resolution than the PolyMUMPs micro strain gauges measured in lab, which resolve 0.25 &micro;m. The gauge measures the residual strain released in polysilicon beams, using the same three-beam layout as the original design.</p>
+            </div>
+            <div class="block">
+              <h4>Design</h4>
+              <ul>
+                <li><strong>Layout:</strong> Sketched and dimensioned in AutoCAD, with a 370 &micro;m indicator beam, a 16 &micro;m slope beam, and a 400 &micro;m test beam taken from the lab gauges.</li>
+                <li><strong>Resolution:</strong> The main change is the tooth gap. The 18 movable teeth are 2 &micro;m wide with a 2 &micro;m air gap, and the fixed teeth have a 2.1 &micro;m gap, so each tooth of offset reads 0.1 &micro;m.</li>
+                <li><strong>Anchors:</strong> At the base of the test beam, at the base of the slope and indicator beams, and on the fixed teeth.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>CoventorWare Process Model</h4>
+              <ul>
+                <li>Built the process stack on a substrate with a thin nitride layer.</li>
+                <li>Deposited and etched the anchor layer with a positive photoresist, then a sacrificial layer etched with the anchor mask using a negative photoresist.</li>
+                <li>Placed and etched the beams, then released the structure.</li>
+                <li>Used three masks: substrate (blue), anchor (red), and beam (green).</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>How It Is Read</h4>
+              <p>After release, residual stress in the polysilicon strains the test beam and displaces it, which offsets the moving teeth from the fixed teeth. Finding the pair of teeth that line up under a microscope gives the displacement, and from it the strain.</p>
+            </div>
+          </div>
+
+          <div class="gallery natural" style="grid-template-columns: 1fr;">
+            <img src="mems-vernier-substrate.png" alt="Dimensioned layout of the substrate, 950 by 200 micrometres, with the gauge beams and anchors" />
+          </div>
+          <p class="fig-cap">Dimensioned substrate layout in &micro;m, showing the gauge beams and anchors.</p>
+
+          <div class="tags">
+            <span class="tag">CoventorWare</span><span class="tag">AutoCAD</span><span class="tag">PolyMUMPs</span><span class="tag">MEMS Design</span>
+          </div>
+        </article>
+
+        <!-- MEMS: Piezoelectric pressure sensor (in progress) -->
+        <article class="project" id="mems-piezo">
+          <div class="proj-top">
+            <div>
+              <div class="kicker">MEMS Design · Simulation</div>
+              <h3>Piezoelectric Pressure Sensor</h3>
+            </div>
+            <div class="proj-meta">
+              <span class="date-pill">Fall 2026</span>
+              <span class="ctx-pill">Course project · In progress</span>
+            </div>
+          </div>
+
+          <div class="gallery" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+            <div class="placeholder"><strong>Image placeholder</strong>Sensor layout or 3D model</div>
+            <div class="placeholder"><strong>Image placeholder</strong>FEA simulation result</div>
+          </div>
+
+          <div class="proj-body">
+            <div class="block">
+              <h4>Objective</h4>
+              <p>Design a piezoelectric pressure sensor and verify its behaviour with a finite element (FEA) simulation. <!-- PLACEHOLDER: add one or two sentences on the application and target pressure range --></p>
+            </div>
+            <div class="block">
+              <h4>Design</h4>
+              <ul>
+                <li><!-- PLACEHOLDER: sensing structure (membrane, piezoelectric material, electrodes) --><em>To be added.</em></li>
+                <li><!-- PLACEHOLDER: key dimensions and materials --><em>To be added.</em></li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>FEA Simulation</h4>
+              <ul>
+                <li><!-- PLACEHOLDER: simulation setup (software, boundary conditions, loads) --><em>To be added.</em></li>
+                <li><!-- PLACEHOLDER: results (deflection, stress, output voltage) --><em>To be added.</em></li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>Status</h4>
+              <p>In progress. Design and simulation results will be added when complete.</p>
+            </div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">Piezoelectric Sensing</span><span class="tag">FEA</span><span class="tag">MEMS Design</span>
+          </div>
+        </article>
+      </section>
 
       <!-- ================= CONTACT ================= -->
       <section id="contact" class="section">
