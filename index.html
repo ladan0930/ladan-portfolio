@@ -508,13 +508,11 @@
             </div>
           </div>
 
-          <div class="gallery">
+          <div class="gallery natural" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
             <img src="scotch-cad-iso.png" alt="Isometric CAD view of the Scotch Yoke robot with dual grippers" />
-            <img src="scotch-in-action.png" alt="Scotch Yoke robot assembled and testing on the bench" />
-            <img src="scotch-zaxis-cad.png" alt="Rack-and-pinion Z-axis assembly in CAD" />
-            <img src="scotch-rack-pinion.png" alt="Pinion gear meshing with the rack in the Z-axis design" />
-            <img src="scotch-integrated-arm.png" alt="Final single integrated rack and arm design" />
-            <img src="IMG_0769.jpg" alt="Dual grippers holding two test objects" />
+            <img src="scotch-bench-setup.png" alt="Assembled robot clamped to the bench with both grippers over the drop-off area" />
+            <img src="scotch-in-action.png" alt="Dual grippers holding two test objects" />
+            <img src="scotch-pickup-benchy.png" alt="Gripper picking up a small 3D-printed boat" />
           </div>
 
           <div class="proj-body">
@@ -523,10 +521,39 @@
               <p>Designed and prototyped a high-speed robotic system to automate the sorting of four distinct, "difficult-to-grasp" objects. A dual-gripper configuration and a planetary gear mechanism achieve a placement accuracy of &lt;10mm within a sub-22-second cycle time. A rack-and-pinion Z-axis and a Scotch-Yoke rotary subsystem balance high-speed throughput with mechanical reliability.</p>
             </div>
             <div class="block">
-              <h4>Design Features</h4>
+              <h4>Design Objectives</h4>
               <ul>
-                <li>Scotch Yoke mechanism converting rotational motion to pure sinusoidal linear translation.</li>
-                <li>Integrated rack-and-pinion Z-stage for vertical pick-and-place.</li>
+                <li><strong>Accuracy and precision:</strong> repeatable object placement in the drop-off area.</li>
+                <li><strong>Compliance:</strong> pick up difficult-to-grasp objects of varying shapes.</li>
+                <li><strong>Speed:</strong> move two objects simultaneously.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>My Role</h4>
+              <ul>
+                <li><strong>Z-Axis Mechanism:</strong> Designed and iterated the vertical travel mechanism and developed the rack-and-pinion system from load and motor specs, replacing the initial lead screw concept.</li>
+                <li><strong>Dual-Gripper Arm:</strong> Designed the arm that carries both grippers, and an initial motor-and-rack enclosure for alignment and stability.</li>
+                <li><strong>Mechanical Integration:</strong> Worked cross-functionally to align the gripper design with the Z-axis mechanism, using gussets and increased plate thickness to maintain rigidity during high-speed actuation.</li>
+                <li><strong>End-Effector Design:</strong> Sized and integrated MG995 high-torque servos for a dual-gripper system with an underactuated planetary gear expansion mechanism to secure complex geometries.</li>
+                <li><strong>Electronic Packaging:</strong> Developed a custom housing for the Arduino microcontroller and power distribution, prioritizing compact wire management and easy debugging access.</li>
+                <li><strong>Prototyping &amp; DFM:</strong> Optimized components for FDM 3D printing (PLA/PETG), focusing on tolerance stack-up for sliding interfaces and standardized M3 hardware to reduce assembly time and backlash.</li>
+                <li><strong>Project Management:</strong> Created the Gantt chart and contributed to project management challenges.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>Z-Axis Mechanism Design</h4>
+              <ul>
+                <li>Compared to the initial lead screw concept, the final rack-and-pinion design reduced cost, part count, and integration complexity, since only the gripper assembly required Z-axis travel.</li>
+                <li>Iteratively refined the CAD to resolve alignment, interference, and mounting constraints.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>System Sizing</h4>
+              <ul>
+                <li>Pinion gear designed with a 20&deg; pressure angle for smooth rack meshing and reliable force transmission.</li>
+                <li>Gear bore matched to 6 mm to fit the MG995 servo horn directly, simplifying torque transfer and reducing part count.</li>
+                <li>Sized from motion and load requirements: rack length 5.5 cm (about 3 cm of vertical clearance) and arm length 23 cm to support dual grippers while maintaining stiffness.</li>
+                <li>Motor and gear selected from the estimated gripper load and required lifting torque. The MG995 (about 0.98 N&middot;m) gives sufficient margin, roughly 82 N of rack force at a 12 mm radius.</li>
               </ul>
             </div>
             <div class="block">
@@ -537,16 +564,29 @@
               </ul>
             </div>
             <div class="block">
-              <h4>My Role</h4>
+              <h4>Impact on Project Outcome</h4>
               <ul>
-                <li><strong>Z-Axis Mechanism:</strong> Designed and iterated the rack-and-pinion Z-axis that lifts the gripper assembly, sized from load and motor specs, replacing the initial lead screw concept to reduce cost, part count, and integration complexity.</li>
-                <li><strong>Mechanical Integration:</strong> Coordinated the interface between the vertical travel assembly and the primary Scotch-Yoke linkage, using gussets and increased plate thickness to maintain rigidity during high-speed actuation.</li>
-                <li><strong>End-Effector Design:</strong> Sized and integrated MG995 high-torque servos for a dual-gripper system with an underactuated planetary gear expansion mechanism to secure complex geometries.</li>
-                <li><strong>Electronic Packaging:</strong> Developed a custom housing for the Arduino microcontroller and power distribution, prioritizing compact wire management and easy debugging access.</li>
-                <li><strong>Prototyping &amp; DFM:</strong> Optimized components for FDM 3D printing (PLA/PETG), focusing on tolerance stack-up for sliding interfaces and standardized M3 hardware to reduce assembly time and backlash.</li>
+                <li>Achieved reliable, repeatable vertical motion, enabling successful object pickup.</li>
+                <li>Reduced part count and improved stiffness by moving to a single integrated arm.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>Lessons Learned</h4>
+              <ul>
+                <li>Designing actuated mechanical systems, including motor selection, gear ratios, and sizing.</li>
+                <li>Iterative design under real constraints, including manufacturability, fasteners, alignment, and subsystem integration.</li>
               </ul>
             </div>
           </div>
+
+          <div class="gallery natural" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+            <img src="scotch-rack-pinion.png" alt="Initial design: pinion gear on a separate rack and arm" />
+            <img src="scotch-integrated-arm.png" alt="Final single integrated rack and arm design" />
+            <img src="scotch-pinion-gear.png" alt="Pinion gear with 20 degree pressure angle" />
+            <img src="scotch-zaxis-cad.png" alt="Rack-and-pinion Z-axis assembly in CAD" />
+            <img src="scotch-arm-topview.png" alt="Top view of the arm" />
+          </div>
+          <p class="fig-cap">Design iteration: initial two-part rack and arm, final integrated arm, pinion gear, Z-axis assembly, and arm top view.</p>
 
           <div class="tags">
             <span class="tag">SolidWorks</span><span class="tag">Rack &amp; Pinion</span><span class="tag">Linkage Design</span><span class="tag">DFM/DFA</span><span class="tag">Arduino</span>
