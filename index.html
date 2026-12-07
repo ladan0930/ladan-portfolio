@@ -295,6 +295,7 @@
         <div class="group-label">MEMS</div>
         <div class="sub">
           <a href="#mems-vernier">Vernier Gauge Design</a>
+          <a href="#mems-piezoresistive">Piezoresistive Sensor Lab</a>
           <a href="#mems-piezo">Piezoelectric Pressure Sensor</a>
         </div>
         <div class="group-label">Say hello</div>
@@ -696,6 +697,70 @@
 
           <div class="tags">
             <span class="tag">CoventorWare</span><span class="tag">AutoCAD</span><span class="tag">PolyMUMPs</span><span class="tag">MEMS Design</span>
+          </div>
+        </article>
+
+        <!-- MEMS: Piezoresistive pressure sensor lab (testing + CoventorWare FEA) -->
+        <article class="project" id="mems-piezoresistive">
+          <div class="proj-top">
+            <div>
+              <div class="kicker">MEMS Testing · Simulation</div>
+              <h3>Piezoresistive Pressure Sensor: Testing and FEA</h3>
+            </div>
+            <div class="proj-meta">
+              <span class="date-pill">Fall 2026</span>
+              <span class="ctx-pill">Course lab</span>
+            </div>
+          </div>
+
+          <div class="gallery natural" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+            <img src="mems-piezoresistive-layout.png" alt="CoventorWare layout of the simulated chip showing the substrate, diaphragm, and four piezoresistors" />
+            <img src="mems-piezoresistive-fea.png" alt="CoventorWare FEA displacement result on the four piezoresistors" />
+          </div>
+          <p class="fig-cap">Simulated chip layout (left) and FEA displacement result on the piezoresistors (right).</p>
+
+          <div class="proj-body">
+            <div class="block">
+              <h4>Objective</h4>
+              <p>Characterize a commercial piezoresistive MEMS pressure sensor on the bench, then build a CoventorWare FEA model of the same die and compare the simulated sensitivity with the measured one.</p>
+            </div>
+            <div class="block">
+              <h4>Experimental Setup</h4>
+              <ul>
+                <li>Measured the diaphragm (about 1286 &times; 1284 &micro;m), piezoresistors, and bond pads under a probe station, and matched each piezoresistor (about 4.3&ndash;4.4 k&Omega;) to its position in the Wheatstone bridge.</li>
+                <li>Applied 10 V excitation to measure bridge offset, then mounted the sensor in a pressure chamber and read the amplified output on an oscilloscope.</li>
+                <li>Stepped pressure from 0 to 90 psi and back down, and repeated the cycle for a second trial to check repeatability and hysteresis.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>Measured Results</h4>
+              <ul>
+                <li><strong>Offset:</strong> &minus;20.6 mV from the measured resistances, caused by doping and geometry variation and by residual stress that preloads the diaphragm.</li>
+                <li><strong>Sensitivity:</strong> 0.733 mV/psi at the amplifier output (gain 9.90), or about 7.4 &micro;V/V/psi at the bridge. The response is linear (R&sup2; above 0.997), and about 11% below the datasheet minimum, likely because only the bottom 6% of the range was tested and 10 V was used instead of 5 V.</li>
+                <li><strong>Repeatability:</strong> the two trials agree within 1%.</li>
+                <li><strong>Hysteresis:</strong> negligible. The largest up/down difference was 2.18 mV, and the sign kept flipping, so it is within measurement error.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>CoventorWare Model</h4>
+              <ul>
+                <li>400 &micro;m silicon substrate at 2450 &times; 2450 &micro;m, with the diaphragm formed by a backside wet etch and the piezoresistors drawn from the lab measurements as solid rectangles.</li>
+                <li>Mechanical analysis with the bottom faces fixed and pressure applied in the cavity, followed by an electrical analysis with 1 V across the longitudinal and transverse resistors.</li>
+                <li>Converted the simulated percentage current change to resistance change, bridge output voltage, and sensitivity so it could be compared directly with the measurements.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <h4>Simulation vs. Experiment</h4>
+              <ul>
+                <li>A 112 &micro;m diaphragm gave 4.844 mV/psi and a 290 &micro;m diaphragm gave 0.983 mV/psi, against 0.733 mV/psi measured.</li>
+                <li>Linear interpolation to match the measured sensitivity gives a diaphragm thickness of about 301.5 &micro;m.</li>
+                <li>At 290 &micro;m the model is about 35% above the measurement, attributed to the rectangular resistor simplification and differences in material coefficients and doping.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">CoventorWare</span><span class="tag">FEA</span><span class="tag">Piezoresistive Sensing</span><span class="tag">Sensor Characterization</span><span class="tag">MEMS</span>
           </div>
         </article>
 
