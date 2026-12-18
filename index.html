@@ -321,8 +321,8 @@
       <section class="hero">
         <svg class="hero-flower" aria-hidden="true"><use href="#flower"/></svg>
         <div class="eyebrow">Mechanical Engineering Portfolio</div>
-        <h1>Designing things that can be <em>built</em> and tested.</h1>
-        <p>Mechanical engineering student at the University of Waterloo, focused on mechanism design, test fixtures, and design for manufacturing. Graduating June 2027.</p>
+        <h1>Mechanical design, from first sketch to a part that <em>works</em>.</h1>
+        <p>Mechanical engineering student at the University of Waterloo with co-op experience across manufacturing, product development, and testing. I focus on mechanism design, fixtures, and design for manufacturing. Graduating June 2027.</p>
         <div class="hero-actions">
           <a class="btn solid" href="#experience">See my work</a>
           <a class="btn ghost" href="#contact">Get in touch</a>
@@ -378,7 +378,10 @@
                 <div class="exp-loc">Montreal, Canada</div>
               </div>
             </div>
-            <span class="date-pill">01/2025 – 05/2025</span><p class="exp-summary">Product development at a manufacturer of SmartWay-verified composite aerodynamic skirts that cut fuel use for semi-trailer fleets. Mechanical design from concept through prototyping and testing.</p>
+            <span class="date-pill">01/2025 – 05/2025</span>
+            <p class="exp-summary">Product development at a manufacturer of SmartWay-verified composite aerodynamic skirts that cut fuel use for semi-trailer fleets. Mechanical design from concept through prototyping and testing.</p>
+          </article>
+
           <article class="exp-card">
             <div class="exp-head">
               <div class="logo-box">
@@ -392,7 +395,7 @@
               </div>
             </div>
             <span class="date-pill">05/2024 – 08/2024</span>
-            <p class="exp-summary">Engineering at a maker of electrical meter sockets and utility enclosures: fixed production issues and set up a testing lab.</p>
+            <p class="exp-summary">Engineering at a maker of electrical meter sockets and utility enclosures: designed weather-sealed enclosures with parametric SolidWorks models and BOM automation, fixed production issues, and set up a testing lab.</p>
           </article>
 
           <article class="exp-card">
@@ -632,7 +635,7 @@
               <h4>My Role</h4>
               <ul>
                 <li><strong>Mechanical Design:</strong> Engineered a custom 3-roller peristaltic pump mechanism, optimizing for consistent flow rate and tube longevity.</li>
-                <li><strong>Rapid Prototyping:</strong> Developed custom 3D-printed housings and high-precision bearing supports to minimize mechanical friction.</li>
+                <li><strong>Rapid Prototyping:</strong> Developed custom 3D-printed housings and bearing supports to minimize mechanical friction.</li>
                 <li><strong>Systems Integration:</strong> Integrated servo-motors and linear actuators for precise fluid regulation and automated flow control.</li>
                 <li><strong>Embedded Programming:</strong> Programmed robot kinematics and motion profiles using <strong>RobotC</strong> to coordinate multi-axis movements.</li>
                 <li><strong>Closed-Loop Control:</strong> Implemented ultrasonic sensors to detect target height and dispense water with variable-volume accuracy.</li>
@@ -679,28 +682,19 @@
           <div class="proj-body">
             <div class="block">
               <h4>Objective</h4>
-              <p>Design a Vernier gauge with finer resolution than the PolyMUMPs micro strain gauges measured in lab, which resolve 0.25 &micro;m. The gauge measures the residual strain released in polysilicon beams, using the same three-beam layout as the original design.</p>
+              <p>Design a Vernier gauge with finer resolution than the lab's PolyMUMPs strain gauges (0.25 &micro;m) to measure the residual strain released in polysilicon beams.</p>
             </div>
             <div class="block">
               <h4>Design</h4>
               <ul>
-                <li><strong>Layout:</strong> Sketched and dimensioned in AutoCAD, with a 370 &micro;m indicator beam, a 16 &micro;m slope beam, and a 400 &micro;m test beam taken from the lab gauges.</li>
-                <li><strong>Resolution:</strong> The main change is the tooth gap. The 18 movable teeth are 2 &micro;m wide with a 2 &micro;m air gap, and the fixed teeth have a 2.1 &micro;m gap, so each tooth of offset reads 0.1 &micro;m.</li>
-                <li><strong>Anchors:</strong> At the base of the test beam, at the base of the slope and indicator beams, and on the fixed teeth.</li>
-              </ul>
-            </div>
-            <div class="block">
-              <h4>CoventorWare Process Model</h4>
-              <ul>
-                <li>Built the process stack on a substrate with a thin nitride layer.</li>
-                <li>Deposited and etched the anchor layer with a positive photoresist, then a sacrificial layer etched with the anchor mask using a negative photoresist.</li>
-                <li>Placed and etched the beams, then released the structure.</li>
-                <li>Used three masks: substrate (blue), anchor (red), and beam (green).</li>
+                <li><strong>Layout:</strong> Dimensioned in AutoCAD with the same three-beam layout as the lab gauges: a 370 &micro;m indicator beam, a 16 &micro;m slope beam, and a 400 &micro;m test beam.</li>
+                <li><strong>Resolution:</strong> The 18 movable teeth have a 2 &micro;m gap and the fixed teeth a 2.1 &micro;m gap, so each tooth of offset reads 0.1 &micro;m.</li>
+                <li><strong>Process model:</strong> Built the CoventorWare stack with three masks (substrate, anchor, beam) and released the structure.</li>
               </ul>
             </div>
             <div class="block">
               <h4>How It Is Read</h4>
-              <p>After release, residual stress in the polysilicon strains the test beam and displaces it, which offsets the moving teeth from the fixed teeth. Finding the pair of teeth that line up under a microscope gives the displacement, and from it the strain.</p>
+              <p>Residual stress displaces the test beam after release. The pair of teeth that line up under a microscope gives the displacement, and from it the strain.</p>
             </div>
           </div>
 
@@ -736,39 +730,21 @@
           <div class="proj-body">
             <div class="block">
               <h4>Objective</h4>
-              <p>Characterize a commercial piezoresistive MEMS pressure sensor on the bench, then build a CoventorWare FEA model of the same die and compare the simulated sensitivity with the measured one.</p>
-            </div>
-            <div class="block">
-              <h4>Experimental Setup</h4>
-              <ul>
-                <li>Measured the diaphragm (about 1286 &times; 1284 &micro;m), piezoresistors, and bond pads under a probe station, and matched each piezoresistor (about 4.3&ndash;4.4 k&Omega;) to its position in the Wheatstone bridge.</li>
-                <li>Applied 10 V excitation to measure bridge offset, then mounted the sensor in a pressure chamber and read the amplified output on an oscilloscope.</li>
-                <li>Stepped pressure from 0 to 90 psi and back down, and repeated the cycle for a second trial to check repeatability and hysteresis.</li>
-              </ul>
+              <p>Characterize a commercial piezoresistive pressure sensor on the bench, then compare its measured sensitivity with a CoventorWare FEA model of the same die.</p>
             </div>
             <div class="block">
               <h4>Measured Results</h4>
               <ul>
-                <li><strong>Offset:</strong> &minus;20.6 mV from the measured resistances, caused by doping and geometry variation and by residual stress that preloads the diaphragm.</li>
-                <li><strong>Sensitivity:</strong> 0.733 mV/psi at the amplifier output (gain 9.90), or about 7.4 &micro;V/V/psi at the bridge. The response is linear (R&sup2; above 0.997), and about 11% below the datasheet minimum, likely because only the bottom 6% of the range was tested and 10 V was used instead of 5 V.</li>
-                <li><strong>Repeatability:</strong> the two trials agree within 1%.</li>
-                <li><strong>Hysteresis:</strong> negligible. The largest up/down difference was 2.18 mV, and the sign kept flipping, so it is within measurement error.</li>
+                <li><strong>Test:</strong> Applied 10 V excitation and stepped pressure from 0 to 90 psi and back over two trials, reading the amplified output.</li>
+                <li><strong>Sensitivity:</strong> 0.733 mV/psi at the amplifier output (about 7.4 &micro;V/V/psi at the bridge). The response is linear (R&sup2; above 0.997) and about 11% below the datasheet minimum.</li>
+                <li><strong>Repeatability and hysteresis:</strong> The trials agree within 1% and hysteresis is negligible.</li>
               </ul>
             </div>
             <div class="block">
-              <h4>CoventorWare Model</h4>
+              <h4>FEA vs. Experiment</h4>
               <ul>
-                <li>400 &micro;m silicon substrate at 2450 &times; 2450 &micro;m, with the diaphragm formed by a backside wet etch and the piezoresistors drawn from the lab measurements as solid rectangles.</li>
-                <li>Mechanical analysis with the bottom faces fixed and pressure applied in the cavity, followed by an electrical analysis with 1 V across the longitudinal and transverse resistors.</li>
-                <li>Converted the simulated percentage current change to resistance change, bridge output voltage, and sensitivity so it could be compared directly with the measurements.</li>
-              </ul>
-            </div>
-            <div class="block">
-              <h4>Simulation vs. Experiment</h4>
-              <ul>
-                <li>A 112 &micro;m diaphragm gave 4.844 mV/psi and a 290 &micro;m diaphragm gave 0.983 mV/psi, against 0.733 mV/psi measured.</li>
-                <li>Linear interpolation to match the measured sensitivity gives a diaphragm thickness of about 301.5 &micro;m.</li>
-                <li>At 290 &micro;m the model is about 35% above the measurement, attributed to the rectangular resistor simplification and differences in material coefficients and doping.</li>
+                <li>Modelled the die in CoventorWare, with a backside-etched diaphragm and mechanical then electrical analysis.</li>
+                <li>A 290 &micro;m diaphragm gave 0.983 mV/psi, about 35% above the measurement, which I attribute to the rectangular resistor simplification and material and doping differences.</li>
               </ul>
             </div>
           </div>
@@ -785,7 +761,7 @@
         <div class="contact-card">
           <div>
             <h2>Let's talk about what you're building.</h2>
-           
+            <p>Mechanical design, starting June 2027. Open to relocation.</p>
           </div>
           <div class="contact-list">
             <a href="mailto:labdi@uwaterloo.ca">
